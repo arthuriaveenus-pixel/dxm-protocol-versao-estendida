@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/arthuriaveenus-pixel/dxm-protocol-versao-estendida/blob/main/schemas/harmony-event.schema.json",
+  "title": "DXM Harmony Event",
+  "description": "Privacy-minimized, provider-neutral activity event for DXM 2.0.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "run_id", "sequence", "timestamp", "agent_id", "persona", "event_type"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "sequence": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "persona": { "type": "string", "minLength": 1 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "run.started", "run.completed",
+        "agent.started", "agent.heartbeat", "agent.progress", "agent.phase_changed", "agent.completed", "agent.failed",
+        "tool.started", "tool.completed", "tool.failed",
+        "artifact.created", "artifact.updated", "checkpoint.created",
+        "discovery.reported", "conflict.detected", "scope.drift_detected", "blocker.reported",
+        "host.message", "host.task",
+        "coordinator.decision"
+      ]
+    },
+    "phase": { "type": "string" },
+    "status": { "type": "string" },
+    "summary": { "type": "string", "maxLength": 2000 },
+    "tool_name": { "type": "string" },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "impact": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "correlation_id": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "ref"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["artifact", "commit", "diff", "test", "url", "checkpoint"] },
+          "ref": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "status": { "type": "string" }
+        }
+      }
+    }
+  }
+}
